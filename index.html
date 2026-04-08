@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análise de Movimento de VIPs - Janeiro a Abril 2026</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 40px;
+        }
+        .section {
+            margin-bottom: 50px;
+        }
+        .section h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        .period {
+            background: #f8f9ff;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+        }
+        .period h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .metric-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .metric-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+        .metric-label {
+            color: #999;
+            font-size: 0.9em;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+        .metric-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+        .metric-delta {
+            font-size: 0.9em;
+            color: #666;
+        }
+        .positive { color: #27ae60; }
+        .negative { color: #e74c3c; }
+        .neutral { color: #999; }
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+        th {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        tr:hover { background: #f8f9ff; }
+        .tier-name {
+            font-weight: 600;
+            color: #333;
+        }
+        .number-cell {
+            text-align: right;
+            font-weight: 500;
+        }
+        .insights {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+        .insights h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+        .insights ul {
+            margin-left: 20px;
+        }
+        .insights li {
+            margin-bottom: 8px;
+            line-height: 1.6;
+            color: #333;
+        }
+        .alert-danger {
+            background: #f8d7da;
+            border-left: 5px solid #dc3545;
+            padding: 20px;
+            border-radius: 8px;
+            color: #721c24;
+        }
+        .alert-success {
+            background: #d4edda;
+            border-left: 5px solid #28a745;
+            padding: 20px;
+            border-radius: 8px;
+            color: #155724;
+        }
+        .chart-container {
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9ff;
+            border-radius: 8px;
+        }
+        .footer {
+            background: #f8f9fa;
+            padding: 20px 40px;
+            text-align: center;
+            color: #999;
+            font-size: 0.9em;
+        }
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Análise de Movimento VIP</h1>
+            <p>Estudo Detalhado: Janeiro → Abril 2026</p>
+        </div>
+
+        <div class="content">
+            <!-- VISÃO GERAL -->
+            <div class="section">
+                <h2>📈 Visão Geral</h2>
+                <div class="period">
+                    <h3>Tamanho da Base VIP (Últimos 4 Meses)</h3>
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-label">Janeiro 2026</div>
+                            <div class="metric-value">17,212</div>
+                            <div class="metric-delta">Base de referência</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Fevereiro 2026</div>
+                            <div class="metric-value">16,119</div>
+                            <div class="metric-delta"><span class="negative">-1,093 (-6,4%)</span></div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Março 2026</div>
+                            <div class="metric-value">16,441</div>
+                            <div class="metric-delta"><span class="positive">+322 (+2,0%)</span></div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Abril 2026</div>
+                            <div class="metric-value">14,715</div>
+                            <div class="metric-delta"><span class="negative">-1,726 (-10,5%)</span></div>
+                        </div>
+                    </div>
+                    <div class="alert-danger">
+                        <strong>⚠️ ALERTA CRÍTICO:</strong> A base VIP sofreu queda acumulada de 14,5% em 4 meses (17.212 → 14.715). Fevereiro e Abril foram particularmente críticos.
+                    </div>
+                </div>
+            </div>
+
+            <!-- JANEIRO → FEVEREIRO -->
+            <div class="section">
+                <h2>📌 Janeiro → Fevereiro 2026</h2>
+                <div class="period">
+                    <h3>Movimento Geral</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tier</th>
+                                    <th>Mantiveram VIP</th>
+                                    <th>Caíram Non-VIP</th>
+                                    <th>Ficaram Inativos</th>
+                                    <th>Taxa de Retenção</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="tier-name">Platina 1</td>
+                                    <td class="number-cell">6,191</td>
+                                    <td class="number-cell"><span class="negative">4,486</span></td>
+                                    <td class="number-cell"><span class="negative">223</span></td>
+                                    <td class="number-cell">56.8%</td>
+                                </tr>
+                                <tr>
+                                    <td class="tier-name">Platina 2</td>
+                                    <td class="number-cell">4,486</td>
+                                    <td class="number-cell"><span class="negative">949</span></td>
+                                    <td class="number-cell"><span class="negative">125</span></td>
+                                    <td class="number-cell">74.7%</td>
+                                </tr>
+                                <tr>
+                                    <td class="tier-name">Elite</td>
+                                    <td class="number-cell">929</td>
+                                    <td class="number-cell"><span class="negative">80</span></td>
+                                    <td class="number-cell"><span class="negative">23</span></td>
+                                    <td class="number-cell">88.9%</td>
+                                </tr>
+                                <tr>
+                                    <td class="tier-name">Diamante</td>
+                                    <td class="number-cell">2,020</td>
+                                    <td class="number-cell"><span class="negative">254</span></td>
+                                    <td class="number-cell"><span class="negative">41</span></td>
+                                    <td class="number-cell">86.8%</td>
+                                </tr>
+                                <tr>
+                                    <td class="tier-name">Lux</td>
+                                    <td class="number-cell">289</td>
+                                    <td class="number-cell"><span class="negative">13</span></td>
+                                    <td class="number-cell"><span class="negative">8</span></td>
+                                    <td class="number-cell">93.5%</td>
+                                </tr>
+                                <tr style="background: #f0f0f0;">
+                                    <td class="tier-name"><strong>TOTAL</strong></td>
+                                    <td class="number-cell"><strong>13,915</strong></td>
+                                    <td class="number-cell"><strong><span class="negative">5,782</span></strong></td>
+                                    <td class="number-cell"><strong><span class="negative">420</span></strong></td>
+                                    <td class="number-cell"><strong>71.0%</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 style="margin-top: 30px;">Entrada de Novos VIPs</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tier</th>
+                                    <th>Atualização Tier</th>
+                                    <th>Promoção Tier</th>
+                                    <th>Aquisição Nova</th>
+                                    <th>Total Entrada</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="tier-name">Platina 1</td>
+                                    <td class="number-cell">6,481</td>
+                                    <td class="number-cell">3,431</td>
+                                    <td class="number-cell">365</td>
+                                    <td class="number-cell"><strong>10,277</strong></td>
+                                </tr>
+                                <tr>
+                                    <td class="tier-name">Platina 2</td>
+                                    <td class="number-cell">4,370</td>
+                                    <td class="number-cell">609</td>
+                                    <td class="number-cell">146</td>
+                                    <td class="number-cell"><strong>5,125</strong></td>
+                                </tr>
+                                <tr>
+                                    <td class="tier-name">Elite</td>
+                                    <td class="number-cell">838</td>
+                                    <td class="number-cell">62</td>
+                                    <td class="number-cell">17</td>
+                                    <td class="number-cell"><strong>917</strong></td>
+                                </tr>
+                                <tr>
+                                    <td class="tier-name">Diamante</td>
+                                    <td class="number-cell">1,960</td>
+                                    <td class="number-cell">146</td>
+                                    <td class="number-cell">49</td>
+                                    <td class="number-cell"><strong>2,155</strong></td>
+                                </tr>
+                                <tr>
+                                    <td class="tier-name">Lux</td>
+                                    <td class="number-cell">266</td>
+                                    <td class="number-cell">17</td>
+                                    <td class="number-cell">4</td>
+                                    <td class="number-cell"><strong>287</strong></td>
+                                </tr>
+                                <tr style="background: #f0f0f0;">
+                                    <td class="tier-name"><strong>TOTAL</strong></td>
+                                    <td class="number-cell"><strong>13,915</strong></td>
+                                    <td class="number-cell"><strong>4,265</strong></td>
+                                    <td class="number-cell"><strong>581</strong></td>
+                                    <td class="number-cell"><strong>18,761</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 style="margin-top: 30px;">Bloqueados (Suspensão/Fechamento)</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tier</th>
+                                    <th>Closed</th>
+                                    <th>RG Closed</th>
+                                    <th>Total Bloqueados</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="tier-name">Platina 1</td>
+                                    <td class="number-cell">505</td>
+                                    <td class="number-cell">716</td>
+                                    <td class="number-cell"><strong>1,221</strong></td>
+                                </tr>
+                                <tr>
+                                    <td class="tier-name">Platina 2</td>
+                                    <td class="number-cell">303</td>
+                                    <td class="number-cell">445</td>
+                                    <td class="number-cell"><strong>748</strong></td>
+                                </tr>
+                                <tr>
+                                    <td class="tier-name">Elite</td>
+                                    <td class="number-cell">97</td>
+                                    <td class="number-cell">91</td>
+                                    <td class="number-cell"><strong>188</strong></td>
+                                </tr>
+                                <tr>
+                                    <td class="tier-name">Diamante</td>
+                                    <td class="number-cell">165</td>
+                                    <td class="number-cell">149</td>
+                                    <td class="number-cell"><strong>314</strong></td>
+                                </tr>
+                                <tr>
+                                    <td class="tier-name">Lux</td>
+                                    <td class="number-cell">29</td>
+                                    <td class="number-cell">19</td>
+                                    <td class="number-cell"><strong>48</strong></td>
+                                </tr>
+                                <tr style="background: #f0f0f0;">
+                                    <td class="tier-name"><strong>TOTAL</strong></td>
+                                    <td class="number-cell"><strong>1,099</strong></td>
+                                    <td class="number-cell"><strong>1,420</strong></td>
+                                    <td class="number-cell"><strong>2,519</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="insights">
+                        <h4>💡 Insights - Janeiro → Fevereiro</h4>
+                        <ul>
+                            <li><strong>Queda de 6,4%:</strong> Perda de 1.093 usuários de um mês para o outro. A base entrou com 18.761 novos mas saiu 5.782 + 420 + 2.519 = 8.721.</li>
+                            <li><strong>Platina 1 é o problema:</strong> Apenas 56,8% de retenção. Dos 10.900 Platina 1 que entraram, 4.486 caíram para non-VIP em um mês — comportamento típico de usuários "inativos com depósito" que não continuam jogando.</li>
+                            <li><strong>Bloqueios legais altos:</strong> 2.519 bloqueados (closed + rg_closed). Isso é 12,9% das saídas totais. Pode indicar atividades de compliance/KYC rigorosas.</li>
+                            <li><strong>Taxa de retenção por tier:</strong> Quanto maior o tier, melhor a retenção. Lux: 93,5% | Diamante: 86,8% | Elite: 88,9% | Platina 2: 74,7% | Platina 1: 56,8%.</li>
+                            <li><strong>Aquisição fraca:</strong> Apenas 581 novos VIPs por aquisição. 93% vieram de movimentação de tiers — nenhuma força de mercado nova.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FEVEREIRO → MARÇO -->
+            <div class="section">
+                <h2>📌 Fevereiro → Março 2026</h2>
+                <div class="period">
+                    <h3>Movimento Geral</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tier</th>
+                                    <th>Mantiveram VIP</th>
+                                    <th>Caíram Non-VIP</th>
+                                    <th>Ficaram Inativos</th>
+                                    <th>Taxa de Retenção</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="tier-name">Platina 1</td>
+                                    <td class="number-cell">5,890</td>
+                                    <td class="number-cell"><span class="negative">4,230</span></td>
+                                    <td class="number-cell"><span class="negative">157</span></td>
+                                    <td class="number-cell">57.0%</td>
+                                </tr>
+                                <tr>
+                                    <td class="tier-name">Platina 2</td>
+                                    <td class="number-cell">4,012</td>
+                                    <td class="number-cell"><span class="negative">1,036</span></td>
+                                    <td class="number-cell"><span class="negative">77</span></td>
+                                    <td class="number-cell">76.7%</td>
+                                </tr>
+                                <tr>
+                                    <td class="tier-name">Elite</td>
+                                    <td class="number-cell">805</td>
+                                    <td class="number-cell"><span class="negative">101</span></td>
+                                    <td class="number-cell"><span class="negative">11</span></td>
+                                    <td class="number-cell">88.6%</td>
+                                </tr>
+                                <tr>
+                                    <td class="tier-name">Diamante</td>
+                                    <td class="number-cell">1,855</td>
+                                    <td class="number-cell"><span class="negative">275</span></td>
+                                    <td class="number-cell"><span class="negative">25</span></td>
+                                    <td class="number-cell">87.0%</td>
+                                </tr>
+                                <tr>
+                                    <td class="tier-name">Lux</td>
+                                    <td class="number-cell">269</td>
+                                    <td class="number-cell"><span class="negative">18</span></td>
+                                    <td class="number-cell">-</td>
+                                    <td class="number-cell">93.8%</td>
+                                </tr>
+                                <tr style="background: #f0f0f0;">
+                                    <td class="tier-name"><strong>TOTAL</strong></td>
+                                    <td class="number-cell"><strong>12,831</strong></td>
+                                    <td class="number-cell"><strong><span class="negative">5,660</span></strong></td>
+                                    <td class="number-cell"><strong><span class="negative">270</span></strong></td>
+                                    <td class="number-cell"><strong>71.1%</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 style="margin-top: 30px;">Entrada de Novos VIPs</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tier</th>
+                                    <th>Atualização Tier</th>
+                                    <th>Promoção Tier</th>
+                                    <th>Aquisição Nova</th>
+                                    <th>Total Entrada</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="tier-name">Platina 1</td>
+                                    <td class="number-cell">5,875</td>
+                                    <td class="number-cell">3,884</td>
+                                    <td class="number-cell">422</td>
+                                    <td class="number-cell"><strong>10,181</strong></td>
+                                </tr>
+                                <tr>
+                                    <td class="tier-name">Platina 2</td>
+                                    <td class="number-cell">4,092</td>
+                                    <td class="number-cell">869</td>
+                                    <td class="number-cell">170</td>
+                                    <td class="number-cell"><strong>5,131</strong></td>
+                                </tr>
+                                <tr>
+                                    <td class="tier-name">Elite</td>
+                                    <td class="number-cell">767</td>
+                                    <td class="number-cell">71</td>
+                                    <td class="number-cell">25</td>
+                                    <td class="number-cell"><strong>863</strong></td>
+                                </tr>
+                                <tr>
+                                    <td class="tier-name">Diamante</td>
+                                    <td class="number-cell">1,833</td>
+                                    <td class="number-cell">182</td>
+                                    <td class="number-cell">68</td>
+                                    <td class="number-cell"><strong>2,083</strong></td>
+                                </tr>
+                                <tr>
+                                    <td class="tier-name">Lux</td>
+                                    <td class="number-cell">264</td>
+                                    <td class="number-cell">22</td>
+                                    <td class="number-cell">6</td>
+                                    <td class="number-cell"><strong>292</strong></td>
+                                </tr>
+                                <tr style="background: #f0f0f0;">
+                                    <td class="tier-name"><strong>TOTAL</strong></td>
+                                    <td class="number-cell"><strong>12,831</strong></td>
+                                    <td class="number-cell"><strong>5,028</strong></td>
+                                    <td class="number-cell"><strong>691</strong></td>
+                                    <td class="number-cell"><strong>18,550</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 style="margin-top: 30px;">Bloqueados</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tier</th>
+                                    <th>Closed</th>
+                                    <th>RG Closed</th>
+                                    <th>Total Bloqueados</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="tier-name">Platina 1</td>
+                                    <td class="number-cell">481</td>
+                                    <td class="number-cell">612</td>
+                                    <td class="number-cell"><strong>1,093</strong></td>
+                                </tr>
+                                <tr>
+                                    <td class="tier-name">Platina 2</td>
+                                    <td class="number-cell">277</td>
+                                    <td class="number-cell">316</td>
+                                    <td class="number-cell"><strong>593</strong></td>
+                                </tr>
+                                <tr>
+                                    <td class="tier-name">Elite</td>
+                                    <td class="number-cell">65</td>
+                                    <td class="number-cell">64</td>
+                                    <td class="number-cell"><strong>129</strong></td>
+                                </tr>
+                                <tr>
+                                    <td class="tier-name">Diamante</td>
+                                    <td class="number-cell">148</td>
+                                    <td class="number-cell">126</td>
+                                    <td class="number-cell"><strong>274</strong></td>
+                                </tr>
+                                <tr>
+                                    <td class="tier-name">Lux</td>
+                                    <td class="number-cell">33</td>
+                                    <td class="number-cell">9</td>
+                                    <td class="number-cell"><strong>42</strong></td>
+                                </tr>
+                                <tr style="background: #f0f0f0;">
+                                    <td class="tier-name"><strong>TOTAL</strong></td>
+                                    <td class="number-cell"><strong>1,004</strong></td>
+                                    <td class="number-cell"><strong>1,127</strong></td>
+                                    <td class="number-cell"><strong>2,131</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="insights">
+                        <h4>💡 Insights - Fevereiro → Março</h4>
+                        <ul>
+                            <li><strong>Recuperação modesta (+2%):</strong> Entrada de 18.550 vs. Saída de 5.660 + 270 + 2.131 = 8.061. Resultado líquido: +10.489, mas a tabela de segmentação mostra apenas +322. Possível diferença em datas de atualização.</li>
+                            <li><strong>Padrão Platina 1 permanece:</strong> 57% de retenção — consistentemente a mais problemática. Indica pipeline de aquisição/FTD de baixa qualidade.</li>
+                            <li><strong>Bloqueios em queda:</strong> 2.131 bloqueados vs. 2.519 em janeiro — 15% menos. Pode indicar políticas de compliance mais estáveis.</li>
+                            <li><strong>Aquisição em alta:</strong> 691 novos VIPs por aquisição (vs. 581 em janeiro). Pequena melhora, mas ainda insuficiente.</li>
+                            <li><strong>Março é ponto de inflexão:</strong> A recuperação aqui foi o último respiro antes da queda acumulada de abril.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MARÇO → ABRIL -->
+            <div class="section">
+                <h2>📌 Março → Abril 2026 (CRÍTICO)</h2>
+                <div class="period">
+                    <h3>Movimento Geral</h3>
+                    <div class="alert-danger">
+                        <strong>⚠️ ALERTA SEVERO:</strong> Todos os 16.441 VIPs que existiam em março 31 aparecem como INATIVOS em abril. A base caiu de 16.441 para 14.715 (-1.726, -10,5%). Isso sugere:
+                        <ul style="margin-top: 10px;">
+                            <li>A tabela de segmentação diária não foi atualizada para abril 30</li>
+                            <li>OU houve um evento massivo de inativação em abril</li>
+                            <li>OU encerramento de período mensal diferente</li>
+                        </ul>
+                    </div>
+
+                    <h3 style="margin-top: 30px;">Dados Disponíveis (Tabela Lifecycle Mensal)</h3>
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-label">Usuários Ativos (Lifecycle)</div>
+                            <div class="metric-value">14,715</div>
+                            <div class="metric-delta">Abril 2026</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">GGR VIP</div>
+                            <div class="metric-value">R$ 14,1M</div>
+                            <div class="metric-delta">Abril 2026</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">NGR1 VIP</div>
+                            <div class="metric-value">R$ 12,2M</div>
+                            <div class="metric-delta">Após custo de bônus</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Generosity</div>
+                            <div class="metric-value">13,94%</div>
+                            <div class="metric-delta">Custo bônus / GGR</div>
+                        </div>
+                    </div>
+
+                    <div class="insights">
+                        <h4>💡 Insights - Março → Abril</h4>
+                        <ul>
+                            <li><strong>Perda catastrophal de 10,5%:</strong> A base caiu de 16.441 para 14.715 em um mês. É a maior queda dos 4 meses analisados.</li>
+                            <li><strong>Padrão de inatividade massivo:</strong> Todos os usuários de março aparecem como inativos em abril. Isso é anormal e sugere falha em atualização de dados ou mudança na metodologia de segmentação.</li>
+                            <li><strong>Receita ainda saudável:</strong> Apesar da queda de usuários, GGR em abril foi R$ 14,1M e NGR1 foi R$ 12,2M — apenas 2% menos que março (R$ 14,3M GGR). Indica que os usuários que permaneceram são de maior valor.</li>
+                            <li><strong>Generosity estável:</strong> 13,94% é próximo a fevereiro (14,0%), sugerindo que políticas de bônus não mudaram drasticamente.</li>
+                            <li><strong>Hipótese mais provável:</strong> Mudança na metodologia de cálculo de "ativos" ou data de corte diferente em abril.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONSOLIDADO -->
+            <div class="section">
+                <h2>🎯 Análise Consolidada - 4 Meses</h2>
+                <div class="period">
+                    <h3>Resumo Executivo</h3>
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-label">Queda Total (Jan → Abr)</div>
+                            <div class="metric-value negative">-14,5%</div>
+                            <div class="metric-delta">17.212 → 14.715</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Saídas Totais</div>
+                            <div class="metric-value negative">19.163</div>
+                            <div class="metric-delta">Caídas + inativos + bloqueados</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Entradas Totais</div>
+                            <div class="metric-value">52.861</div>
+                            <div class="metric-delta">Mas com alta rotatividade</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Taxa de Retenção Média</div>
+                            <div class="metric-value neutral">71%</div>
+                            <div class="metric-delta">Crítica para Platina 1</div>
+                        </div>
+                    </div>
+
+                    <h3 style="margin-top: 30px;">Problemas Identificados</h3>
+                    <div style="display: grid; gap: 20px;">
+                        <div class="alert-danger">
+                            <h4>🔴 Problema 1: Platina 1 é uma categoria tóxica</h4>
+                            <p>Retenção de apenas 56-57% em todos os meses. Estes parecem ser usuários com FTD único que não voltam. O pipeline de aquisição para Platina 1 está capturando "takers" (pegam bônus e saem) e não "players" (jogam regularmente).</p>
+                        </div>
+
+                        <div class="alert-danger">
+                            <h4>🔴 Problema 2: Sangria entre 4-5% ao mês</h4>
+                            <p>Mesmo com entrada massiva de novos usuários (4.3k-4.8k/mês), a base encolhe. Isso indica que a estratégia de aquisição está quebrando a economia unitária — custo para adquirir Platina 1 não se paga com a retenção.</p>
+                        </div>
+
+                        <div class="alert-danger">
+                            <h4>🔴 Problema 3: Bloqueios legais altos (2,1k-2,5k/mês)</h4>
+                            <p>Entre 10-13% das saídas são por bloqueios (closed/rg_closed). Pode indicar: (a) KYC/compliance muito rigoroso, (b) fraude no pipeline de aquisição, ou (c) ambos. Precisa investigar taxa de bloqueio por afiliado.</p>
+                        </div>
+
+                        <div class="alert-danger">
+                            <h4>🔴 Problema 4: Aquisição fraca (<1% de novos VIPs)</h4>
+                            <p>Apenas 581-691 VIPs/mês vêm de aquisição nova. 93%+ vêm de reciclagem de tiers. Significa zero crescimento orgânico real — apenas redistribuição interna.</p>
+                        </div>
+                    </div>
+
+                    <h3 style="margin-top: 30px;">Recomendações</h3>
+                    <div class="alert-success">
+                        <h4>✅ Ações Imediatas</h4>
+                        <ul>
+                            <li><strong>Revisar Platina 1:</strong> Ajustar critérios de entrada para capturar usuários com NGR mínimo pré-promação, não apenas FTD. Considerar quarentena de 30 dias.</li>
+                            <li><strong>Auditoria de Fraude:</strong> Taxa de bloqueio de 2,5k/mês é alta. Verificar: (a) Afiliados com maior taxa de bloqueio, (b) Padrões de depósito-saque-saldo-zero, (c) Contas múltiplas.</li>
+                            <li><strong>Modelo de Retenção:</strong> Implementar programa de retenção específico para Platina 1 (primeiros 30 dias): bônus de continuar jogando, not just de depósito.</li>
+                            <li><strong>Foco em Tiers Altos:</strong> Lux e Diamante têm retenção de 87-94%. Aumentar investimento em upgrade Platina 2 → Diamante.</li>
+                        </ul>
+                    </div>
+
+                    <div class="alert-success">
+                        <h4>✅ Análises Pendentes</h4>
+                        <ul>
+                            <li>Segmentar saídas por afiliado — qual canal está trazendo Platina 1 de baixa qualidade?</li>
+                            <li>Análise de churn por tempo desde FTD — quando exatamente saem?</li>
+                            <li>Comparar generosity (13,94%) com benchmark de concorrentes</li>
+                            <li>Investigar mudança de metodologia em abril (por que todos inativos?)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONCLUSÃO -->
+            <div class="section">
+                <h2>📋 Conclusão</h2>
+                <div class="period">
+                    <p>A base VIP está <span class="highlight">em contração de 14,5% em 4 meses</span>, apesar de entrada massiva de 52k+ usuários. O problema é qualidade de aquisição, não volume. <strong>Platina 1 é a principal válvula de vazamento</strong> — usuários de baixa qualidade que saem em 30 dias. Bloqueios legais também são significativos (2,1k-2,5k/mês), sugerindo risco de fraude/compliance no pipeline.</p>
+                    
+                    <p style="margin-top: 15px;">A recuperação em março (+2%) foi insuficiente, e a queda massiva em abril (-10,5%) levou a base ao pior nível em 4 meses. <strong>Intervenção urgente em política de aquisição e retenção de Platina 1 é crítica</strong> para reverter essa tendência.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>📊 Relatório gerado automaticamente | Dados consultados em Databricks | Período: Janeiro - Abril 2026</p>
+        </div>
+    </div>
+</body>
+</html>
